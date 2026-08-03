@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your DecodeLabs profile and account settings.">
+  <title>My Profile — DecodeLabs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    /* ===== Profile Page Layout ===== */
+    body.profile-page {
+      background: var(--color-moonlit);
+      min-height: 100dvh;
+    }
+
+    /* --- Top Nav --- */
+    .profile-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 240, 234, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 133, 111, 0.12);
+      padding: var(--space-md) 0;
+    }
+
+    .profile-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-nav__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .profile-nav__logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-nav__logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--color-white);
+    }
+
+    .profile-nav__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .profile-nav__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      transition: color var(--transition-fast);
+    }
+
+    .profile-nav__back:hover {
+      color: var(--color-mocha);
+    }
+
+    .profile-nav__back svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* --- Profile Content --- */
+    .profile-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    /* --- Profile Hero Card --- */
+    .profile-hero {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-moonlit-dark);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-hero__banner {
+      height: 120px;
+      background: linear-gradient(135deg, var(--color-espresso) 0%, #3D2A1F 50%, var(--color-espresso) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-hero__banner::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(160, 212, 224, 0.15), transparent 70%);
+    }
+
+    .profile-hero__banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -30px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(168, 133, 111, 0.2), transparent 70%);
+    }
+
+    .profile-hero__body {
+      padding: 0 var(--space-xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -48px;
+      position: relative;
+    }
+
+    .profile-hero__avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--color-white);
+      border: 4px solid var(--color-white);
+      box-shadow: var(--shadow-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .profile-hero__name {
+      font-size: var(--text-xl);
+      color: var(--color-espresso);
+      margin-bottom: 4px;
+    }
+
+    .profile-hero__email {
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-mid);
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px 14px;
+      background: rgba(160, 212, 224, 0.15);
+      border: 1px solid rgba(160, 212, 224, 0.3);
+      border-radius: var(--radius-xl);
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-ethereal-dark);
+    }
+
+    .profile-hero__badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* --- Section Tab Navigation --- */
+    .profile-tabs {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      border-bottom: 2px solid var(--color-moonlit-dark);
+      padding-bottom: 0;
+      overflow-x: auto;
+    }
+
+    .profile-tab {
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .profile-tab:hover {
+      color: var(--color-mocha);
+    }
+
+    .profile-tab.is-active {
+      color: var(--color-espresso);
+      border-bottom-color: var(--color-mocha);
+    }
+
+    .profile-tab svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* --- Settings Cards --- */
+    .settings-panel {
+      display: none;
+    }
+
+    .settings-panel.is-active {
+      display: block;
+      animation: fadeInPanel 0.3s ease;
+    }
+
+    .settings-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-moonlit-dark);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-card__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-moonlit-dark);
+    }
+
+    .settings-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .settings-card__icon--profile {
+      background: linear-gradient(135deg, rgba(168, 133, 111, 0.12), rgba(168, 133, 111, 0.04));
+    }
+
+    .settings-card__icon--security {
+      background: linear-gradient(135deg, rgba(160, 212, 224, 0.15), rgba(160, 212, 224, 0.05));
+    }
+
+    .settings-card__icon--danger {
+      background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(231, 76, 60, 0.03));
+    }
+
+    .settings-card__icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .settings-card__icon--profile svg { stroke: var(--color-mocha); }
+    .settings-card__icon--security svg { stroke: var(--color-ethereal-dark); }
+    .settings-card__icon--danger svg { stroke: #e74c3c; }
+
+    .settings-card__title {
+      font-size: var(--text-lg);
+      color: var(--color-espresso);
+    }
+
+    .settings-card__description {
+      font-size: var(--text-xs);
+      color: var(--color-charcoal-mid);
+    }
+
+    /* Form in settings */
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .settings-form__row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 600px) {
+      .settings-form__row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .settings-form__group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-form__label {
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-charcoal);
+    }
+
+    .settings-form__input {
+      width: 100%;
+      padding: 12px var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-charcoal);
+      background: var(--color-moonlit);
+      border: 2px solid var(--color-moonlit-dark);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .settings-form__input:focus {
+      border-color: var(--color-mocha);
+      background: var(--color-white);
+      box-shadow: 0 0 0 3px rgba(168, 133, 111, 0.12);
+    }
+
+    .settings-form__input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .settings-form__input.is-error {
+      border-color: #e74c3c;
+    }
+
+    .settings-form__actions {
+      display: flex;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .settings-form__hint {
+      font-size: 0.7rem;
+      color: var(--color-charcoal-mid);
+    }
+
+    /* Toast / Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--space-xl);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: var(--space-sm) var(--space-xl);
+      background: var(--color-espresso);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.toast--success {
+      background: linear-gradient(135deg, var(--color-ethereal-dark), #5FA8B8);
+    }
+
+    .toast.toast--error {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+    .toast svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-white);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Delete button */
+    .btn--danger {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: var(--color-white);
+      box-shadow: 0 4px 14px rgba(231, 76, 60, 0.3);
+    }
+
+    .btn--danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+      color: var(--color-white);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-charcoal);
+      border: 2px solid var(--color-moonlit-dark);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--color-mocha-light);
+      background: rgba(168, 133, 111, 0.05);
+    }
+
+    /* Confirm dialog */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 44, 44, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 5000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-overlay.is-visible {
+      display: flex;
+    }
+
+    .confirm-dialog {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+      animation: fadeInPanel 0.3s ease;
+    }
+
+    .confirm-dialog__icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: rgba(231, 76, 60, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-lg);
+    }
+
+    .confirm-dialog__icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: #e74c3c;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .confirm-dialog h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-sm);
+    }
+
+    .confirm-dialog p {
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-mid);
+      margin-bottom: var(--space-xl);
+    }
+
+    .confirm-dialog__actions {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+    }
+
+    /* Overview info items */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 600px) {
+      .overview-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .overview-item {
+      background: var(--color-moonlit);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .overview-item__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .overview-item__icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--color-mocha);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .overview-item__label {
+      font-size: var(--text-xs);
+      color: var(--color-charcoal-mid);
+      margin-bottom: 2px;
+    }
+
+    .overview-item__value {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: var(--text-base);
+      color: var(--color-espresso);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body class="profile-page">
+
+  <!-- Top Navigation -->
+  <nav class="profile-nav">
+    <div class="container">
+      <a href="/" class="profile-nav__logo">
+        <span class="profile-nav__logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>
+        </span>
+        DecodeLabs
+      </a>
+      <div class="profile-nav__actions">
+        <a href="/" class="profile-nav__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Home
+        </a>
+        <button class="btn btn--outline" id="nav-logout-btn" style="font-size: var(--text-xs); padding: 8px 16px;">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="profile-wrapper">
+
+    <!-- Profile Hero Card -->
+    <section class="profile-hero" id="profile-hero">
+      <div class="profile-hero__banner"></div>
+      <div class="profile-hero__body">
+        <div class="profile-hero__avatar" id="profile-avatar">--</div>
+        <h1 class="profile-hero__name" id="profile-name">User</h1>
+        <p class="profile-hero__email" id="profile-email">user@example.com</p>
+        <div class="profile-hero__badge">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Active Member
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <div class="profile-tabs" role="tablist">
+      <button class="profile-tab is-active" data-panel="panel-overview" role="tab">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Overview
+      </button>
+      <button class="profile-tab" data-panel="panel-settings" role="tab">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </button>
+      <button class="profile-tab" data-panel="panel-security" role="tab">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Security
+      </button>
+    </div>
+
+    <!-- ===== OVERVIEW PANEL ===== -->
+    <div class="settings-panel is-active" id="panel-overview">
+      <div class="overview-grid">
+        <div class="overview-item">
+          <div class="overview-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="overview-item__label">Full Name</div>
+            <div class="overview-item__value" id="overview-name">—</div>
+          </div>
+        </div>
+        <div class="overview-item">
+          <div class="overview-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="overview-item__label">Email Address</div>
+            <div class="overview-item__value" id="overview-email">—</div>
+          </div>
+        </div>
+        <div class="overview-item">
+          <div class="overview-item__icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="overview-item__label">Member Since</div>
+            <div class="overview-item__value" id="overview-joined">—</div>
+          </div>
+        </div>
+        <div class="overview-item">
+          <div class="overview-item__icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="overview-item__label">Account Status</div>
+            <div class="overview-item__value" style="color: var(--color-ethereal-dark);">Active</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PANEL ===== -->
+    <div class="settings-panel" id="panel-settings">
+
+      <!-- Personal Info -->
+      <div class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon settings-card__icon--profile">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h2 class="settings-card__title">Personal Information</h2>
+            <p class="settings-card__description">Update your name and email address</p>
+          </div>
+        </div>
+        <form class="settings-form" id="profile-form">
+          <div class="settings-form__row">
+            <div class="settings-form__group">
+              <label class="settings-form__label" for="settings-name">Full Name</label>
+              <input type="text" class="settings-form__input" id="settings-name" required>
+            </div>
+            <div class="settings-form__group">
+              <label class="settings-form__label" for="settings-email">Email Address</label>
+              <input type="email" class="settings-form__input" id="settings-email" required>
+            </div>
+          </div>
+          <div class="settings-form__actions">
+            <button type="submit" class="btn btn--primary" style="padding: 10px 24px;">
+              Save Changes
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn--outline" id="profile-cancel" style="padding: 10px 24px;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-card" style="border-color: rgba(231, 76, 60, 0.2);">
+        <div class="settings-card__header">
+          <div class="settings-card__icon settings-card__icon--danger">
+            <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h2 class="settings-card__title">Danger Zone</h2>
+            <p class="settings-card__description">Permanently delete your account and all data</p>
+          </div>
+        </div>
+        <p style="font-size: var(--text-sm); color: var(--color-charcoal-mid); margin-bottom: var(--space-md);">
+          Once you delete your account, there is no going back. This action is irreversible.
+        </p>
+        <button class="btn btn--danger" id="delete-account-btn" style="padding: 10px 24px;">
+          Delete Account
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SECURITY PANEL ===== -->
+    <div class="settings-panel" id="panel-security">
+      <div class="settings-card">
+        <div class="settings-card__header">
+          <div class="settings-card__icon settings-card__icon--security">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <div>
+            <h2 class="settings-card__title">Change Password</h2>
+            <p class="settings-card__description">Update your password to keep your account secure</p>
+          </div>
+        </div>
+        <form class="settings-form" id="password-form">
+          <div class="settings-form__group">
+            <label class="settings-form__label" for="current-password">Current Password</label>
+            <input type="password" class="settings-form__input" id="current-password" required placeholder="Enter current password">
+          </div>
+          <div class="settings-form__row">
+            <div class="settings-form__group">
+              <label class="settings-form__label" for="new-password">New Password</label>
+              <input type="password" class="settings-form__input" id="new-password" required placeholder="Min 6 characters" minlength="6">
+            </div>
+            <div class="settings-form__group">
+              <label class="settings-form__label" for="confirm-password">Confirm New Password</label>
+              <input type="password" class="settings-form__input" id="confirm-password" required placeholder="Repeat new password">
+            </div>
+          </div>
+          <span class="settings-form__hint">Password must be at least 6 characters long.</span>
+          <div class="settings-form__actions">
+            <button type="submit" class="btn btn--primary" style="padding: 10px 24px;">
+              Update Password
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div class="confirm-overlay" id="confirm-overlay">
+    <div class="confirm-dialog">
+      <div class="confirm-dialog__icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3>Delete your account?</h3>
+      <p>This will permanently remove your account and all associated data. This action cannot be undone.</p>
+      <div class="confirm-dialog__actions">
+        <button class="btn btn--outline" id="confirm-cancel" style="padding: 10px 24px;">Cancel</button>
+        <button class="btn btn--danger" id="confirm-delete" style="padding: 10px 24px;">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Guard: redirect to login if not authenticated ---
+      if (!Auth.isLoggedIn()) {
+        window.location.href = 'login';
+        return;
+      }
+
+      const session = Auth.getSession();
+      const user = Auth.findUser(session.email);
+
+      // --- Populate Profile ---
+      function refreshProfile() {
+        const s = Auth.getSession();
+        const u = Auth.findUser(s.email);
+        if (!u) return;
+
+        const initials = Auth.getInitials(u.name);
+        document.getElementById('profile-avatar').textContent = initials;
+        document.getElementById('profile-name').textContent = u.name;
+        document.getElementById('profile-email').textContent = u.email;
+
+        // Overview
+        document.getElementById('overview-name').textContent = u.name;
+        document.getElementById('overview-email').textContent = u.email;
+
+        const joinDate = u.createdAt
+          ? new Date(u.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+          : 'N/A';
+        document.getElementById('overview-joined').textContent = joinDate;
+
+        // Settings form
+        document.getElementById('settings-name').value = u.name;
+        document.getElementById('settings-email').value = u.email;
+      }
+
+      refreshProfile();
+
+      // --- Tab Switching ---
+      const tabs = document.querySelectorAll('.profile-tab');
+      const panels = document.querySelectorAll('.settings-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('is-active'));
+          panels.forEach(p => p.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          document.getElementById(tab.dataset.panel).classList.add('is-active');
+        });
+      });
+
+      // Handle #settings hash in URL
+      if (window.location.hash === '#settings') {
+        tabs.forEach(t => t.classList.remove('is-active'));
+        panels.forEach(p => p.classList.remove('is-active'));
+        document.querySelector('[data-panel="panel-settings"]').classList.add('is-active');
+        document.getElementById('panel-settings').classList.add('is-active');
+      }
+
+      // --- Toast Notification ---
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+
+        toast.className = 'toast';
+        toast.classList.add('is-visible', `toast--${type}`);
+
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 3000);
+      }
+
+      // --- Save Personal Info ---
+      const profileForm = document.getElementById('profile-form');
+      profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newName = document.getElementById('settings-name').value.trim();
+        const newEmail = document.getElementById('settings-email').value.trim();
+
+        if (!newName) {
+          document.getElementById('settings-name').classList.add('is-error');
+          return;
+        }
+        if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+          document.getElementById('settings-email').classList.add('is-error');
+          return;
+        }
+
+        // Check if new email is taken by another user
+        const s = Auth.getSession();
+        if (newEmail !== s.email && Auth.findUser(newEmail)) {
+          document.getElementById('settings-email').classList.add('is-error');
+          showToast('This email is already taken by another account.', 'error');
+          return;
+        }
+
+        Auth.updateUser(s.email, { name: newName, email: newEmail });
+        refreshProfile();
+        showToast('Profile updated successfully!');
+      });
+
+      document.getElementById('profile-cancel').addEventListener('click', () => {
+        refreshProfile(); // Reset to current values
+      });
+
+      // --- Change Password ---
+      const passwordForm = document.getElementById('password-form');
+      passwordForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const current = document.getElementById('current-password').value;
+        const newPw = document.getElementById('new-password').value;
+        const confirm = document.getElementById('confirm-password').value;
+
+        // Clear errors
+        passwordForm.querySelectorAll('.is-error').forEach(el => el.classList.remove('is-error'));
+
+        const s = Auth.getSession();
+        const u = Auth.findUser(s.email);
+
+        if (current !== u.password) {
+          document.getElementById('current-password').classList.add('is-error');
+          showToast('Current password is incorrect.', 'error');
+          return;
+        }
+
+        if (newPw.length < 6) {
+          document.getElementById('new-password').classList.add('is-error');
+          showToast('New password must be at least 6 characters.', 'error');
+          return;
+        }
+
+        if (newPw !== confirm) {
+          document.getElementById('confirm-password').classList.add('is-error');
+          showToast('New passwords do not match.', 'error');
+          return;
+        }
+
+        Auth.updateUser(s.email, { password: newPw });
+        passwordForm.reset();
+        showToast('Password updated successfully!');
+      });
+
+      // --- Delete Account ---
+      const deleteBtn = document.getElementById('delete-account-btn');
+      const confirmOverlay = document.getElementById('confirm-overlay');
+      const confirmCancel = document.getElementById('confirm-cancel');
+      const confirmDelete = document.getElementById('confirm-delete');
+
+      deleteBtn.addEventListener('click', () => {
+        confirmOverlay.classList.add('is-visible');
+      });
+
+      confirmCancel.addEventListener('click', () => {
+        confirmOverlay.classList.remove('is-visible');
+      });
+
+      confirmDelete.addEventListener('click', () => {
+        const s = Auth.getSession();
+        Auth.deleteUser(s.email);
+        window.location.href = 'login';
+      });
+
+      // --- Logout ---
+      document.getElementById('nav-logout-btn').addEventListener('click', () => {
+        Auth.clearSession();
+        window.location.href = '/';
+      });
+    });
+  </script>
+</body>
+</html>

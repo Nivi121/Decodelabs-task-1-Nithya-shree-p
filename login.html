@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login or sign up for DecodeLabs — your hands-on learning platform for full-stack development.">
+  <title>Login — DecodeLabs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    /* ===== Login Page Layout ===== */
+    body.login-page {
+      min-height: 100dvh;
+      display: flex;
+      background: var(--color-moonlit);
+      overflow-x: hidden;
+    }
+
+    /* --- Left Branding Panel --- */
+    .login-branding {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 45%;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, var(--color-espresso) 0%, #3D2A1F 50%, var(--color-espresso) 100%);
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-3xl);
+    }
+
+    .login-branding::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(160, 212, 224, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .login-branding::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(168, 133, 111, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .login-branding__content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 380px;
+    }
+
+    .login-branding__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-heading);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-moonlit);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .login-branding__logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-branding__logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--color-white);
+    }
+
+    .login-branding__tagline {
+      font-family: var(--font-heading);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--color-moonlit);
+      line-height: 1.3;
+      margin-bottom: var(--space-lg);
+    }
+
+    .login-branding__tagline span {
+      background: linear-gradient(135deg, var(--color-mocha-light), var(--color-ethereal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .login-branding__description {
+      font-size: var(--text-base);
+      color: rgba(242, 240, 234, 0.6);
+      line-height: 1.7;
+    }
+
+    .login-branding__stats {
+      display: flex;
+      gap: var(--space-xl);
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid rgba(242, 240, 234, 0.1);
+    }
+
+    .login-branding__stat {
+      text-align: center;
+    }
+
+    .login-branding__stat-number {
+      font-family: var(--font-heading);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--color-ethereal);
+    }
+
+    .login-branding__stat-label {
+      font-size: var(--text-xs);
+      color: rgba(242, 240, 234, 0.5);
+      margin-top: 2px;
+    }
+
+    /* --- Right Form Panel --- */
+    .login-form-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl);
+      min-height: 100dvh;
+    }
+
+    .login-form-card {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .login-form-card__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      margin-bottom: var(--space-xl);
+      transition: color var(--transition-fast);
+    }
+
+    .login-form-card__back:hover {
+      color: var(--color-mocha);
+    }
+
+    .login-form-card__back svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Mobile logo (visible only when branding panel is hidden) */
+    .login-form-card__mobile-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--color-espresso);
+      margin-bottom: var(--space-sm);
+    }
+
+    .login-form-card__mobile-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-form-card__mobile-logo-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--color-white);
+    }
+
+    .login-form-card__welcome {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .login-form-card__welcome h1 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-xs);
+    }
+
+    .login-form-card__welcome p {
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-mid);
+    }
+
+    /* Reuse auth-modal tabs styling */
+    .login-tabs {
+      display: flex;
+      position: relative;
+      background: var(--color-moonlit-dark);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .login-tab {
+      flex: 1;
+      padding: 10px var(--space-md);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      border-radius: calc(var(--radius-md) - 2px);
+      z-index: 1;
+      transition: color var(--transition-fast);
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .login-tab.is-active {
+      color: var(--color-espresso);
+    }
+
+    .login-tab-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      background: var(--color-white);
+      border-radius: calc(var(--radius-md) - 2px);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .login-tab-indicator.is-signup {
+      transform: translateX(100%);
+    }
+
+    .login-panel {
+      display: none;
+    }
+
+    .login-panel.is-active {
+      display: block;
+      animation: fadeInPanel 0.3s ease;
+    }
+
+    /* Success message */
+    .login-success {
+      display: none;
+      text-align: center;
+      padding: var(--space-2xl) 0;
+      animation: fadeInPanel 0.4s ease;
+    }
+
+    .login-success.is-visible {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .login-success__icon {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(123, 191, 207, 0.15), rgba(160, 212, 224, 0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: success-pulse 2s ease-in-out infinite;
+    }
+
+    .login-success__icon svg {
+      stroke: var(--color-ethereal-dark);
+    }
+
+    .login-success h2 {
+      font-size: var(--text-xl);
+    }
+
+    .login-success p {
+      color: var(--color-charcoal-mid);
+      font-size: var(--text-sm);
+    }
+
+    /* Responsive — show branding panel on desktop */
+    @media (min-width: 900px) {
+      .login-branding {
+        display: flex;
+      }
+
+      .login-form-card__mobile-logo {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <!-- Left Branding Panel -->
+  <aside class="login-branding" aria-hidden="true">
+    <div class="login-branding__content">
+      <div class="login-branding__logo">
+        <span class="login-branding__logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>
+        </span>
+        DecodeLabs
+      </div>
+      <h2 class="login-branding__tagline">
+        Build Real Skills.<br>
+        Ship Real <span>Projects</span>.
+      </h2>
+      <p class="login-branding__description">
+        Join a community of developers learning by building — guided by industry mentors, powered by curiosity.
+      </p>
+      <div class="login-branding__stats">
+        <div class="login-branding__stat">
+          <div class="login-branding__stat-number">500+</div>
+          <div class="login-branding__stat-label">Students</div>
+        </div>
+        <div class="login-branding__stat">
+          <div class="login-branding__stat-number">50+</div>
+          <div class="login-branding__stat-label">Projects</div>
+        </div>
+        <div class="login-branding__stat">
+          <div class="login-branding__stat-number">94%</div>
+          <div class="login-branding__stat-label">Placement</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Form Panel -->
+  <main class="login-form-panel">
+    <div class="login-form-card">
+
+      <a href="/" class="login-form-card__back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Home
+      </a>
+
+      <!-- Mobile Logo -->
+      <div class="login-form-card__mobile-logo">
+        <span class="login-form-card__mobile-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>
+        </span>
+        DecodeLabs
+      </div>
+
+      <div class="login-form-card__welcome">
+        <h1 id="login-page-title">Welcome Back</h1>
+        <p id="login-page-subtitle">Log in to your DecodeLabs account</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="login-tabs" role="tablist">
+        <button class="login-tab is-active" id="tab-login" role="tab" aria-selected="true">Login</button>
+        <button class="login-tab" id="tab-signup" role="tab" aria-selected="false">Sign Up</button>
+        <div class="login-tab-indicator" id="tab-indicator"></div>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="login-panel is-active" id="panel-login" role="tabpanel">
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="auth-form__group">
+            <label class="auth-form__label" for="login-email">Email Address</label>
+            <div class="auth-form__input-wrapper">
+              <svg class="auth-form__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input type="email" class="auth-form__input" id="login-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="auth-form__group">
+            <label class="auth-form__label" for="login-password">Password</label>
+            <div class="auth-form__input-wrapper">
+              <svg class="auth-form__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              <input type="password" class="auth-form__input" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="auth-form__toggle-pw" aria-label="Show password" data-target="login-password">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="auth-form__error" id="login-error" role="alert"></p>
+          <button type="submit" class="btn btn--primary auth-form__submit">
+            Log In
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <p class="auth-form__switch">
+            Don't have an account? <button type="button" class="auth-form__switch-link" data-tab="signup">Sign up</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- Sign Up Panel -->
+      <div class="login-panel" id="panel-signup" role="tabpanel">
+        <form class="auth-form" id="signup-form" novalidate>
+          <div class="auth-form__group">
+            <label class="auth-form__label" for="signup-name">Full Name</label>
+            <div class="auth-form__input-wrapper">
+              <svg class="auth-form__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input type="text" class="auth-form__input" id="signup-name" placeholder="Your full name" required autocomplete="name">
+            </div>
+          </div>
+          <div class="auth-form__group">
+            <label class="auth-form__label" for="signup-email">Email Address</label>
+            <div class="auth-form__input-wrapper">
+              <svg class="auth-form__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input type="email" class="auth-form__input" id="signup-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="auth-form__group">
+            <label class="auth-form__label" for="signup-password">Password</label>
+            <div class="auth-form__input-wrapper">
+              <svg class="auth-form__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              <input type="password" class="auth-form__input" id="signup-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+              <button type="button" class="auth-form__toggle-pw" aria-label="Show password" data-target="signup-password">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <span class="auth-form__hint">Must be at least 6 characters</span>
+          </div>
+          <p class="auth-form__error" id="signup-error" role="alert"></p>
+          <button type="submit" class="btn btn--primary auth-form__submit">
+            Create Account
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <p class="auth-form__switch">
+            Already have an account? <button type="button" class="auth-form__switch-link" data-tab="login">Log in</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div class="login-success" id="login-success">
+        <div class="login-success__icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h2>Welcome aboard! 🎉</h2>
+        <p id="success-message">Redirecting to your dashboard...</p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+      // Redirect if already logged in
+      if (Auth.isLoggedIn()) {
+        window.location.href = 'profile';
+        return;
+      }
+
+      const tabLogin    = document.getElementById('tab-login');
+      const tabSignup   = document.getElementById('tab-signup');
+      const indicator   = document.getElementById('tab-indicator');
+      const panelLogin  = document.getElementById('panel-login');
+      const panelSignup = document.getElementById('panel-signup');
+      const loginForm   = document.getElementById('login-form');
+      const signupForm  = document.getElementById('signup-form');
+      const loginError  = document.getElementById('login-error');
+      const signupError = document.getElementById('signup-error');
+      const pageTitle   = document.getElementById('login-page-title');
+      const pageSubtitle = document.getElementById('login-page-subtitle');
+
+      // --- Tab Switching ---
+      function switchTab(tab) {
+        const isSignup = tab === 'signup';
+        tabLogin.classList.toggle('is-active', !isSignup);
+        tabSignup.classList.toggle('is-active', isSignup);
+        panelLogin.classList.toggle('is-active', !isSignup);
+        panelSignup.classList.toggle('is-active', isSignup);
+        indicator.classList.toggle('is-signup', isSignup);
+
+        pageTitle.textContent = isSignup ? 'Create Account' : 'Welcome Back';
+        pageSubtitle.textContent = isSignup
+          ? 'Sign up to start your learning journey'
+          : 'Log in to your DecodeLabs account';
+
+        // Clear errors
+        loginError.textContent = '';
+        signupError.textContent = '';
+        document.querySelectorAll('.is-error').forEach(el => el.classList.remove('is-error'));
+      }
+
+      tabLogin.addEventListener('click', () => switchTab('login'));
+      tabSignup.addEventListener('click', () => switchTab('signup'));
+
+      document.querySelectorAll('.auth-form__switch-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchTab(link.dataset.tab);
+        });
+      });
+
+      // Check URL param for default tab
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('tab') === 'signup') switchTab('signup');
+
+      // --- Password Toggle ---
+      document.querySelectorAll('.auth-form__toggle-pw').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.querySelector('.eye-open').style.display = isPassword ? 'none' : 'block';
+          btn.querySelector('.eye-closed').style.display = isPassword ? 'block' : 'none';
+        });
+      });
+
+      // --- Show Success & Redirect ---
+      function showSuccess(message) {
+        document.querySelector('.login-tabs').style.display = 'none';
+        panelLogin.style.display = 'none';
+        panelSignup.style.display = 'none';
+        pageTitle.textContent = 'Welcome aboard! 🎉';
+        pageSubtitle.textContent = message;
+
+        const successEl = document.getElementById('login-success');
+        successEl.classList.add('is-visible');
+
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500);
+      }
+
+      // --- Login ---
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginError.textContent = '';
+        loginForm.querySelectorAll('.is-error').forEach(el => el.classList.remove('is-error'));
+
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!email) {
+          loginError.textContent = 'Please enter your email address.';
+          document.getElementById('login-email').classList.add('is-error');
+          return;
+        }
+        if (!password) {
+          loginError.textContent = 'Please enter your password.';
+          document.getElementById('login-password').classList.add('is-error');
+          return;
+        }
+
+        const users = Auth.getUsers();
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (!user) {
+          loginError.textContent = 'Invalid email or password. Please try again.';
+          document.getElementById('login-email').classList.add('is-error');
+          document.getElementById('login-password').classList.add('is-error');
+          return;
+        }
+
+        Auth.setSession({ name: user.name, email: user.email });
+        showSuccess(`Welcome back, ${user.name}!`);
+      });
+
+      // --- Sign Up ---
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        signupError.textContent = '';
+        signupForm.querySelectorAll('.is-error').forEach(el => el.classList.remove('is-error'));
+
+        const name     = document.getElementById('signup-name').value.trim();
+        const email    = document.getElementById('signup-email').value.trim();
+        const password = document.getElementById('signup-password').value;
+
+        if (!name) {
+          signupError.textContent = 'Please enter your name.';
+          document.getElementById('signup-name').classList.add('is-error');
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          signupError.textContent = 'Please enter a valid email address.';
+          document.getElementById('signup-email').classList.add('is-error');
+          return;
+        }
+        if (password.length < 6) {
+          signupError.textContent = 'Password must be at least 6 characters.';
+          document.getElementById('signup-password').classList.add('is-error');
+          return;
+        }
+
+        if (Auth.findUser(email)) {
+          signupError.textContent = 'An account with this email already exists.';
+          document.getElementById('signup-email').classList.add('is-error');
+          return;
+        }
+
+        const users = Auth.getUsers();
+        users.push({ name, email, password, createdAt: new Date().toISOString() });
+        Auth.saveUsers(users);
+        Auth.setSession({ name, email });
+        showSuccess(`Account created! Welcome, ${name}!`);
+      });
+    });
+  </script>
+</body>
+</html>

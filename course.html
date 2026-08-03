@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn and track your progress on DecodeLabs courses.">
+  <title>Course — DecodeLabs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    /* ===== Course Page Layout ===== */
+    body.course-page {
+      background: var(--color-moonlit);
+      min-height: 100dvh;
+    }
+
+    /* --- Top Nav --- */
+    .course-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 240, 234, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 133, 111, 0.12);
+      padding: var(--space-md) 0;
+    }
+
+    .course-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .course-nav__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--color-espresso);
+    }
+
+    .course-nav__logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .course-nav__logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--color-white);
+    }
+
+    .course-nav__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .course-nav__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      transition: color var(--transition-fast);
+    }
+
+    .course-nav__back:hover {
+      color: var(--color-mocha);
+    }
+
+    .course-nav__back svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* --- Course Content Wrapper --- */
+    .course-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    /* --- Course Hero --- */
+    .course-hero {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-moonlit-dark);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-hero__banner {
+      height: 100px;
+      background: linear-gradient(135deg, var(--color-espresso) 0%, #3D2A1F 50%, var(--color-espresso) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-xl);
+    }
+
+    .course-hero__banner::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(160, 212, 224, 0.15), transparent 70%);
+    }
+
+    .course-hero__banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -30px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(168, 133, 111, 0.2), transparent 70%);
+    }
+
+    .course-hero__phase {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.05em;
+    }
+
+    .course-hero__body {
+      padding: var(--space-xl);
+    }
+
+    .course-hero__meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .course-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--radius-xl);
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .course-hero__badge--level {
+      background: rgba(160, 212, 224, 0.15);
+      border: 1px solid rgba(160, 212, 224, 0.3);
+      color: var(--color-ethereal-dark);
+    }
+
+    .course-hero__badge--duration {
+      background: rgba(168, 133, 111, 0.1);
+      border: 1px solid rgba(168, 133, 111, 0.2);
+      color: var(--color-mocha-dark);
+    }
+
+    .course-hero__badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .course-hero__title {
+      font-size: var(--text-2xl);
+      color: var(--color-espresso);
+      margin-bottom: var(--space-sm);
+    }
+
+    .course-hero__description {
+      font-size: var(--text-base);
+      color: var(--color-charcoal-mid);
+      line-height: 1.7;
+      margin-bottom: var(--space-lg);
+    }
+
+    .course-hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+    }
+
+    .course-hero__tag {
+      padding: 4px 14px;
+      background: var(--color-moonlit);
+      border: 1px solid var(--color-moonlit-dark);
+      border-radius: var(--radius-xl);
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+    }
+
+    /* --- Progress Section --- */
+    .course-progress {
+      background: var(--color-moonlit);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+    }
+
+    .course-progress__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+
+    .course-progress__label {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-espresso);
+    }
+
+    .course-progress__percent {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-mocha);
+    }
+
+    .course-progress__bar {
+      width: 100%;
+      height: 10px;
+      background: var(--color-moonlit-dark);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: var(--space-xs);
+    }
+
+    .course-progress__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-mocha), var(--color-ethereal-dark));
+      border-radius: var(--radius-full);
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      min-width: 0;
+    }
+
+    .course-progress__status {
+      font-size: var(--text-xs);
+      color: var(--color-charcoal-mid);
+    }
+
+    .course-progress__status strong {
+      color: var(--color-espresso);
+    }
+
+    /* --- Lessons Section --- */
+    .course-lessons {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-moonlit-dark);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-lessons__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xl);
+      border-bottom: 1px solid var(--color-moonlit-dark);
+    }
+
+    .course-lessons__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(168, 133, 111, 0.12), rgba(168, 133, 111, 0.04));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .course-lessons__icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-mocha);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .course-lessons__title {
+      font-size: var(--text-lg);
+      color: var(--color-espresso);
+    }
+
+    .course-lessons__subtitle {
+      font-size: var(--text-xs);
+      color: var(--color-charcoal-mid);
+    }
+
+    .course-lessons__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* --- Individual Lesson Item --- */
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-xl);
+      border-bottom: 1px solid var(--color-moonlit-dark);
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+      user-select: none;
+    }
+
+    .lesson-item:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-item:hover {
+      background: rgba(168, 133, 111, 0.04);
+    }
+
+    .lesson-item__number {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all var(--transition-base);
+      background: var(--color-moonlit);
+      color: var(--color-charcoal-mid);
+      border: 2px solid var(--color-moonlit-dark);
+    }
+
+    .lesson-item.is-completed .lesson-item__number {
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-ethereal-dark));
+      color: var(--color-white);
+      border-color: transparent;
+    }
+
+    .lesson-item__check {
+      display: none;
+    }
+
+    .lesson-item.is-completed .lesson-item__check {
+      display: block;
+    }
+
+    .lesson-item.is-completed .lesson-item__index {
+      display: none;
+    }
+
+    .lesson-item__content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-item__title {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      transition: color var(--transition-fast);
+    }
+
+    .lesson-item.is-completed .lesson-item__title {
+      color: var(--color-charcoal-mid);
+    }
+
+    .lesson-item__meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: 2px;
+    }
+
+    .lesson-item__type {
+      font-size: 0.65rem;
+      color: var(--color-charcoal-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .lesson-item__duration {
+      font-size: 0.65rem;
+      color: var(--color-mocha);
+      font-weight: 600;
+    }
+
+    .lesson-item__arrow {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-moonlit-dark);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+
+    .lesson-item:hover .lesson-item__arrow {
+      stroke: var(--color-mocha);
+      transform: translateX(3px);
+    }
+
+    .lesson-item.is-completed .lesson-item__arrow {
+      stroke: var(--color-mocha-light);
+    }
+
+    /* --- Completion celebration --- */
+    .course-complete-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(160, 212, 224, 0.15), rgba(168, 133, 111, 0.1));
+      border: 1px solid rgba(160, 212, 224, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+      margin-bottom: var(--space-xl);
+      animation: fadeInPanel 0.5s ease;
+    }
+
+    .course-complete-banner.is-visible {
+      display: block;
+    }
+
+    .course-complete-banner__icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .course-complete-banner__title {
+      font-size: var(--text-xl);
+      color: var(--color-espresso);
+      margin-bottom: var(--space-xs);
+    }
+
+    .course-complete-banner__text {
+      font-size: var(--text-sm);
+      color: var(--color-charcoal-mid);
+      margin-bottom: var(--space-lg);
+    }
+
+    .btn--certificate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-mocha-dark));
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      box-shadow: 0 4px 15px rgba(168, 133, 111, 0.3);
+    }
+
+    .btn--certificate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(168, 133, 111, 0.4);
+    }
+
+    .btn--certificate svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* --- Toast --- */
+    .toast {
+      position: fixed;
+      bottom: var(--space-xl);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: var(--space-sm) var(--space-xl);
+      background: var(--color-espresso);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.toast--success {
+      background: linear-gradient(135deg, var(--color-ethereal-dark), #5FA8B8);
+    }
+
+    .toast svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-white);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* --- Not Enrolled State --- */
+    .course-not-enrolled {
+      text-align: center;
+      padding: var(--space-4xl) var(--space-lg);
+    }
+
+    .course-not-enrolled__icon {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-full);
+      background: rgba(168, 133, 111, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-xl);
+    }
+
+    .course-not-enrolled__icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: var(--color-mocha);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .course-not-enrolled h2 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-sm);
+    }
+
+    .course-not-enrolled p {
+      font-size: var(--text-base);
+      color: var(--color-charcoal-mid);
+      margin-bottom: var(--space-xl);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .course-hero__body {
+        padding: var(--space-lg);
+      }
+
+      .course-lessons__header {
+        padding: var(--space-lg);
+      }
+
+      .lesson-item {
+        padding: var(--space-md) var(--space-lg);
+      }
+    }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="course-page">
+
+  <!-- Top Navigation -->
+  <nav class="course-nav">
+    <div class="container">
+      <a href="/" class="course-nav__logo">
+        <span class="course-nav__logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>
+        </span>
+        DecodeLabs
+      </a>
+      <div class="course-nav__actions">
+        <a href="/#curriculum" class="course-nav__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          All Courses
+        </a>
+        <a href="profile" class="course-nav__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Profile
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="course-wrapper">
+
+    <!-- Completion Banner (hidden by default) -->
+    <div class="course-complete-banner" id="complete-banner">
+      <div class="course-complete-banner__icon">🎉</div>
+      <h2 class="course-complete-banner__title">Course Completed!</h2>
+      <p class="course-complete-banner__text">Congratulations! You've completed all lessons in this course. Download your certificate below.</p>
+      <button class="btn--certificate" id="download-certificate-btn">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Certificate
+      </button>
+    </div>
+
+    <!-- Course Hero -->
+    <section class="course-hero" id="course-hero">
+      <div class="course-hero__banner">
+        <span class="course-hero__phase" id="course-phase">01</span>
+      </div>
+      <div class="course-hero__body">
+        <div class="course-hero__meta-row">
+          <span class="course-hero__badge course-hero__badge--level" id="course-level">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Beginner
+          </span>
+          <span class="course-hero__badge course-hero__badge--duration" id="course-duration">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Weeks 1–3
+          </span>
+        </div>
+        <h1 class="course-hero__title" id="course-title">Course Title</h1>
+        <p class="course-hero__description" id="course-description">Course description goes here.</p>
+        <div class="course-hero__tags" id="course-tags"></div>
+
+        <!-- Progress -->
+        <div class="course-progress" id="course-progress">
+          <div class="course-progress__header">
+            <span class="course-progress__label">Your Progress</span>
+            <span class="course-progress__percent" id="progress-percent">0%</span>
+          </div>
+          <div class="course-progress__bar">
+            <div class="course-progress__fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="course-progress__status">
+            <strong id="progress-completed">0</strong> of <strong id="progress-total">0</strong> lessons completed
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lessons List -->
+    <section class="course-lessons" id="course-lessons">
+      <div class="course-lessons__header">
+        <div class="course-lessons__icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div>
+          <h2 class="course-lessons__title">Lessons</h2>
+          <p class="course-lessons__subtitle">Click a lesson to open its content</p>
+        </div>
+      </div>
+      <ul class="course-lessons__list" id="lessons-list">
+        <!-- Populated by JavaScript -->
+      </ul>
+    </section>
+
+    <!-- Not Enrolled State -->
+    <div class="course-not-enrolled" id="not-enrolled-state" style="display: none;">
+      <div class="course-not-enrolled__icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <h2>You're not enrolled in this course</h2>
+      <p>Head back to the curriculum page to enroll and start learning.</p>
+      <a href="/#curriculum" class="btn btn--primary" style="padding: 12px 28px;">
+        View Curriculum
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="course-content.js"></script>
+  <script>
+    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Guard: redirect if not logged in ---
+      if (!Auth.isLoggedIn()) {
+        window.location.href = 'login';
+        return;
+      }
+
+      // --- Get course ID from URL ---
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get('id');
+
+      if (!courseId) {
+        window.location.href = '/#curriculum';
+        return;
+      }
+
+      // --- Find course catalog data ---
+      const catalogCourse = Auth.COURSES.find(c => c.id === courseId);
+      if (!catalogCourse) {
+        window.location.href = '/#curriculum';
+        return;
+      }
+
+      // --- Check enrollment ---
+      const isEnrolled = Auth.isEnrolled(courseId);
+
+      if (!isEnrolled) {
+        document.getElementById('course-hero').style.display = 'none';
+        document.getElementById('course-lessons').style.display = 'none';
+        document.getElementById('not-enrolled-state').style.display = '';
+        document.title = `${catalogCourse.title} — DecodeLabs`;
+        return;
+      }
+
+      // --- Populate Course Info ---
+      document.title = `${catalogCourse.title} — DecodeLabs`;
+      document.getElementById('course-phase').textContent = catalogCourse.phase;
+      document.getElementById('course-title').textContent = catalogCourse.title;
+      document.getElementById('course-description').textContent = catalogCourse.description;
+
+      // Level badge
+      const levelEl = document.getElementById('course-level');
+      levelEl.innerHTML = `
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        ${catalogCourse.level}
+      `;
+
+      // Duration badge
+      const durationEl = document.getElementById('course-duration');
+      durationEl.innerHTML = `
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        ${catalogCourse.duration}
+      `;
+
+      // Tags
+      const tagsContainer = document.getElementById('course-tags');
+      tagsContainer.innerHTML = catalogCourse.tags.map(tag =>
+        `<span class="course-hero__tag">${tag}</span>`
+      ).join('');
+
+      // --- Get enrollment data ---
+      function getEnrollment() {
+        const enrollments = Auth.getEnrolledCourses();
+        return enrollments.find(c => c.id === courseId);
+      }
+
+      // --- Update Progress UI ---
+      function updateProgressUI() {
+        const enrollment = getEnrollment();
+        if (!enrollment) return;
+
+        if (!enrollment.lessonsCompleted) enrollment.lessonsCompleted = [];
+
+        const completed = enrollment.lessonsCompleted.length;
+        const total = catalogCourse.totalLessons;
+        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        document.getElementById('progress-percent').textContent = `${percent}%`;
+        document.getElementById('progress-fill').style.width = `${percent}%`;
+        document.getElementById('progress-completed').textContent = completed;
+        document.getElementById('progress-total').textContent = total;
+
+        // Completion banner
+        const banner = document.getElementById('complete-banner');
+        if (percent === 100) {
+          banner.classList.add('is-visible');
+        } else {
+          banner.classList.remove('is-visible');
+        }
+
+        // Update lesson item styles
+        const items = document.querySelectorAll('.lesson-item');
+        items.forEach((item, idx) => {
+          if (enrollment.lessonsCompleted.includes(idx)) {
+            item.classList.add('is-completed');
+          } else {
+            item.classList.remove('is-completed');
+          }
+        });
+      }
+
+      // --- Render Lessons ---
+      const lessonsList = document.getElementById('lessons-list');
+      const lessons = catalogCourse.lessons || [];
+      const enrollment = getEnrollment();
+      const completedLessons = enrollment.lessonsCompleted || [];
+
+      lessons.forEach((lesson, index) => {
+        const lessonTitle = lesson.title;
+        const lessonType = lesson.type || 'article';
+        const lessonDuration = lesson.duration || '';
+        const isComplete = completedLessons.includes(index);
+        const isProject = lessonTitle.toLowerCase().startsWith('project:');
+
+        const li = document.createElement('li');
+        li.className = `lesson-item${isComplete ? ' is-completed' : ''}`;
+        li.setAttribute('data-lesson-index', index);
+
+        const typeIcon = lessonType === 'video' ? '🎬' : '📖';
+        const typeLabel = isProject ? '🚀 Project' : `${typeIcon} ${lessonType === 'video' ? 'Video' : 'Article'}`;
+
+        li.innerHTML = `
+          <div class="lesson-item__number">
+            <span class="lesson-item__index">${String(index + 1).padStart(2, '0')}</span>
+            <svg class="lesson-item__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="lesson-item__content">
+            <div class="lesson-item__title">${lessonTitle}</div>
+            <div class="lesson-item__meta">
+              <span class="lesson-item__type">${typeLabel}</span>
+              <span class="lesson-item__duration">${lessonDuration}</span>
+            </div>
+          </div>
+          <svg class="lesson-item__arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        `;
+
+        // Click to open lesson in a new tab
+        li.addEventListener('click', () => {
+          window.open(`lesson?course=${courseId}&lesson=${index}`, '_blank');
+        });
+        lessonsList.appendChild(li);
+      });
+
+      // Initial progress render
+      updateProgressUI();
+
+      // Listen for storage changes (lesson completed in another tab)
+      window.addEventListener('storage', () => {
+        updateProgressUI();
+      });
+      // Also re-check when this tab regains focus (covers same-origin updates)
+      window.addEventListener('focus', () => {
+        updateProgressUI();
+      });
+
+
+      // ============================================================
+      // CERTIFICATE GENERATION
+      // ============================================================
+      document.getElementById('download-certificate-btn').addEventListener('click', generateCertificate);
+
+      function generateCertificate() {
+        const session = Auth.getSession();
+        if (!session) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 850;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fillRect(0, 0, 1200, 850);
+
+        // Decorative border
+        const gradient = ctx.createLinearGradient(0, 0, 1200, 850);
+        gradient.addColorStop(0, '#A8856F');
+        gradient.addColorStop(0.5, '#7BBFCF');
+        gradient.addColorStop(1, '#A8856F');
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 6;
+        ctx.strokeRect(30, 30, 1140, 790);
+
+        // Inner border
+        ctx.strokeStyle = 'rgba(168, 133, 111, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(45, 45, 1110, 760);
+
+        // Corner ornaments
+        drawCornerOrnament(ctx, 30, 30, 1);
+        drawCornerOrnament(ctx, 1170, 30, 2);
+        drawCornerOrnament(ctx, 30, 820, 3);
+        drawCornerOrnament(ctx, 1170, 820, 4);
+
+        // Top decorative line
+        ctx.beginPath();
+        ctx.moveTo(350, 120);
+        ctx.lineTo(850, 120);
+        ctx.strokeStyle = 'rgba(168, 133, 111, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // DecodeLabs branding
+        ctx.font = '600 16px Inter, sans-serif';
+        ctx.fillStyle = '#A8856F';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚡ DECODELABS', 600, 105);
+
+        // "Certificate of Completion" title
+        ctx.font = '700 42px Inter, sans-serif';
+        ctx.fillStyle = '#5C3D2E';
+        ctx.fillText('Certificate of Completion', 600, 200);
+
+        // Decorative line under title
+        const titleGrad = ctx.createLinearGradient(400, 215, 800, 215);
+        titleGrad.addColorStop(0, 'rgba(168, 133, 111, 0)');
+        titleGrad.addColorStop(0.5, 'rgba(168, 133, 111, 0.6)');
+        titleGrad.addColorStop(1, 'rgba(168, 133, 111, 0)');
+        ctx.beginPath();
+        ctx.moveTo(400, 220);
+        ctx.lineTo(800, 220);
+        ctx.strokeStyle = titleGrad;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // "This certifies that"
+        ctx.font = '400 16px "Open Sans", sans-serif';
+        ctx.fillStyle = '#4A4A4A';
+        ctx.fillText('This is to certify that', 600, 280);
+
+        // Student name
+        ctx.font = '700 36px Inter, sans-serif';
+        ctx.fillStyle = '#5C3D2E';
+        ctx.fillText(session.name, 600, 340);
+
+        // Decorative line under name
+        const nameWidth = ctx.measureText(session.name).width;
+        ctx.beginPath();
+        ctx.moveTo(600 - nameWidth / 2 - 20, 358);
+        ctx.lineTo(600 + nameWidth / 2 + 20, 358);
+        ctx.strokeStyle = 'rgba(160, 212, 224, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // "has successfully completed"
+        ctx.font = '400 16px "Open Sans", sans-serif';
+        ctx.fillStyle = '#4A4A4A';
+        ctx.fillText('has successfully completed the course', 600, 410);
+
+        // Course title
+        ctx.font = '700 30px Inter, sans-serif';
+        ctx.fillStyle = '#A8856F';
+        ctx.fillText(catalogCourse.title, 600, 465);
+
+        // Course details
+        ctx.font = '400 14px "Open Sans", sans-serif';
+        ctx.fillStyle = '#4A4A4A';
+        ctx.fillText(
+          `Phase ${catalogCourse.phase} • ${catalogCourse.totalLessons} Lessons • ${catalogCourse.level} Level`,
+          600, 510
+        );
+
+        // Date
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+
+        // Bottom section with date and signature
+        ctx.font = '400 14px "Open Sans", sans-serif';
+        ctx.fillStyle = '#4A4A4A';
+
+        // Date column
+        ctx.textAlign = 'center';
+        ctx.fillText('Date of Completion', 350, 680);
+        ctx.beginPath();
+        ctx.moveTo(250, 650);
+        ctx.lineTo(450, 650);
+        ctx.strokeStyle = 'rgba(168, 133, 111, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.font = '600 16px Inter, sans-serif';
+        ctx.fillStyle = '#5C3D2E';
+        ctx.fillText(dateStr, 350, 640);
+
+        // Signature column
+        ctx.font = '400 14px "Open Sans", sans-serif';
+        ctx.fillStyle = '#4A4A4A';
+        ctx.fillText('DecodeLabs Academy', 850, 680);
+        ctx.beginPath();
+        ctx.moveTo(750, 650);
+        ctx.lineTo(950, 650);
+        ctx.strokeStyle = 'rgba(168, 133, 111, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.font = 'italic 22px Georgia, serif';
+        ctx.fillStyle = '#A8856F';
+        ctx.fillText('DecodeLabs', 850, 638);
+
+        // Certificate ID
+        ctx.font = '400 10px "Open Sans", sans-serif';
+        ctx.fillStyle = '#999';
+        ctx.fillText(
+          `Certificate ID: DL-${catalogCourse.phase}-${Date.now().toString(36).toUpperCase()}`,
+          600, 770
+        );
+
+        // Bottom decorative line
+        ctx.beginPath();
+        ctx.moveTo(350, 740);
+        ctx.lineTo(850, 740);
+        ctx.strokeStyle = 'rgba(168, 133, 111, 0.15)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Download
+        const link = document.createElement('a');
+        link.download = `DecodeLabs-Certificate-${catalogCourse.title.replace(/\s+/g, '-')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showToast('Certificate downloaded! 🎓');
+      }
+
+      function drawCornerOrnament(ctx, x, y, position) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        const size = 25;
+        ctx.beginPath();
+
+        switch (position) {
+          case 1: // top-left
+            ctx.moveTo(0, size);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(size, 0);
+            break;
+          case 2: // top-right
+            ctx.moveTo(-size, 0);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(0, size);
+            break;
+          case 3: // bottom-left
+            ctx.moveTo(0, -size);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(size, 0);
+            break;
+          case 4: // bottom-right
+            ctx.moveTo(-size, 0);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(0, -size);
+            break;
+        }
+
+        ctx.strokeStyle = '#A8856F';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Small diamond at corner
+        ctx.beginPath();
+        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#A8856F';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+
+      // --- Toast ---
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+        toast.className = 'toast toast--success is-visible';
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2500);
+      }
+    });
+  </script>
+</body>
+</html>

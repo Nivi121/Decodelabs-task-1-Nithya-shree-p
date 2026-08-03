@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lesson — DecodeLabs">
+  <title>Lesson — DecodeLabs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    /* ===== Lesson Full-Page Layout ===== */
+    body.lesson-page {
+      background: var(--color-moonlit);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- Top Nav --- */
+    .lesson-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 240, 234, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 133, 111, 0.12);
+      padding: var(--space-md) 0;
+    }
+
+    .lesson-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .lesson-nav__left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .lesson-nav__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-charcoal-mid);
+      transition: color var(--transition-fast);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-moonlit-dark);
+      background: var(--color-white);
+    }
+
+    .lesson-nav__back:hover {
+      color: var(--color-mocha);
+      border-color: var(--color-mocha-light);
+      background: rgba(168, 133, 111, 0.04);
+    }
+
+    .lesson-nav__back svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .lesson-nav__info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lesson-nav__lesson-num {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-mocha);
+    }
+
+    .lesson-nav__lesson-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-espresso);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 400px;
+    }
+
+    .lesson-nav__right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lesson-nav__type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--radius-xl);
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lesson-nav__type-badge--article {
+      background: rgba(168, 133, 111, 0.1);
+      color: var(--color-mocha-dark);
+    }
+
+    .lesson-nav__type-badge--video {
+      background: rgba(160, 212, 224, 0.15);
+      color: var(--color-ethereal-dark);
+    }
+
+    /* --- Reading Progress Bar --- */
+    .lesson-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-mocha), var(--color-ethereal-dark));
+      transition: width 0.15s ease;
+      z-index: 200;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* --- Main Content Area --- */
+    .lesson-content-wrapper {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg) var(--space-4xl);
+    }
+
+    /* --- Article Content Styles --- */
+    .lesson-body h2 {
+      font-size: var(--text-xl);
+      color: var(--color-espresso);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--color-moonlit-dark);
+    }
+
+    .lesson-body h3 {
+      font-size: var(--text-lg);
+      color: var(--color-espresso);
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+    }
+
+    .lesson-body p {
+      font-size: var(--text-base);
+      color: var(--color-charcoal);
+      line-height: 1.8;
+      margin-bottom: var(--space-md);
+    }
+
+    .lesson-body ul,
+    .lesson-body ol {
+      padding-left: var(--space-xl);
+      margin-bottom: var(--space-md);
+    }
+
+    .lesson-body li {
+      font-size: var(--text-base);
+      color: var(--color-charcoal);
+      line-height: 1.7;
+      margin-bottom: var(--space-xs);
+    }
+
+    .lesson-body code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.88em;
+      background: rgba(168, 133, 111, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--color-mocha-dark);
+    }
+
+    .lesson-body pre {
+      background: #1E1E2E;
+      color: #CDD6F4;
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      border: 1px solid rgba(168, 133, 111, 0.1);
+    }
+
+    .lesson-body pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Lesson callout boxes */
+    .lesson-callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+      border-left: 4px solid;
+    }
+
+    .lesson-callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+    }
+
+    .lesson-callout p {
+      margin-bottom: 0 !important;
+      font-size: var(--text-sm) !important;
+    }
+
+    .lesson-callout--tip {
+      background: rgba(168, 133, 111, 0.08);
+      border-color: var(--color-mocha);
+    }
+
+    .lesson-callout--note {
+      background: rgba(160, 212, 224, 0.1);
+      border-color: var(--color-ethereal-dark);
+    }
+
+    /* Video container */
+    .lesson-video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      margin-bottom: var(--space-xl);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #000;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lesson-video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .lesson-video-notice {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: rgba(160, 212, 224, 0.1);
+      border: 1px solid rgba(160, 212, 224, 0.25);
+      border-radius: var(--radius-md);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      color: var(--color-ethereal-dark);
+      font-weight: 600;
+      margin-bottom: var(--space-xl);
+    }
+
+    .lesson-video-notice.is-complete {
+      background: rgba(168, 133, 111, 0.08);
+      border-color: rgba(168, 133, 111, 0.2);
+      color: var(--color-mocha-dark);
+    }
+
+    .lesson-video-notice svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* --- Sticky Bottom Bar --- */
+    .lesson-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(242, 240, 234, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(168, 133, 111, 0.12);
+      padding: var(--space-md) 0;
+    }
+
+    .lesson-footer .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lesson-footer__scroll-hint {
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      color: var(--color-charcoal-mid);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .lesson-footer__scroll-hint svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      animation: bounceDown 1.5s ease infinite;
+    }
+
+    .lesson-footer__scroll-hint.is-hidden {
+      visibility: hidden;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .btn--complete {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 10px 24px;
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .btn--complete svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .btn--complete:disabled {
+      background: var(--color-moonlit-dark);
+      color: var(--color-charcoal-mid);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn--complete:not(:disabled) {
+      background: linear-gradient(135deg, var(--color-mocha), var(--color-mocha-dark));
+      color: var(--color-white);
+      box-shadow: 0 4px 12px rgba(168, 133, 111, 0.3);
+    }
+
+    .btn--complete:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(168, 133, 111, 0.4);
+    }
+
+    .btn--complete.is-done {
+      background: linear-gradient(135deg, var(--color-ethereal-dark), #5FA8B8);
+      color: var(--color-white);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* --- Navigation buttons (prev/next) --- */
+    .lesson-nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn--lesson-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 8px 16px;
+      font-family: var(--font-heading);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      border: 1px solid var(--color-moonlit-dark);
+      border-radius: var(--radius-md);
+      background: var(--color-white);
+      color: var(--color-charcoal-mid);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn--lesson-nav:hover {
+      border-color: var(--color-mocha-light);
+      color: var(--color-mocha);
+      background: rgba(168, 133, 111, 0.04);
+    }
+
+    .btn--lesson-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn--lesson-nav svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* --- Toast --- */
+    .toast {
+      position: fixed;
+      bottom: var(--space-xl);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: var(--space-sm) var(--space-xl);
+      background: var(--color-espresso);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.toast--success {
+      background: linear-gradient(135deg, var(--color-ethereal-dark), #5FA8B8);
+    }
+
+    .toast svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-white);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .lesson-nav__lesson-title {
+        max-width: 180px;
+      }
+
+      .lesson-content-wrapper {
+        padding: var(--space-xl) var(--space-md) var(--space-3xl);
+      }
+
+      .lesson-nav .container {
+        padding: 0 var(--space-md);
+      }
+
+      .lesson-footer .container {
+        padding: 0 var(--space-md);
+      }
+
+      .lesson-nav__type-badge {
+        display: none;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lesson-body {
+      animation: fadeInUp 0.4s ease;
+    }
+  </style>
+</head>
+<body class="lesson-page">
+
+  <!-- Reading Progress Bar -->
+  <div class="lesson-progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+
+  <!-- Top Navigation -->
+  <nav class="lesson-nav">
+    <div class="container">
+      <div class="lesson-nav__left">
+        <a href="#" class="lesson-nav__back" id="back-to-course">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back to Course
+        </a>
+        <div class="lesson-nav__info">
+          <div class="lesson-nav__lesson-num" id="lesson-num">Lesson 01 of 12</div>
+          <div class="lesson-nav__lesson-title" id="lesson-title">Lesson Title</div>
+        </div>
+      </div>
+      <div class="lesson-nav__right">
+        <span class="lesson-nav__type-badge" id="type-badge">📖 Article</span>
+        <div class="lesson-nav-buttons">
+          <button class="btn--lesson-nav" id="btn-prev" disabled>
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Prev
+          </button>
+          <button class="btn--lesson-nav" id="btn-next" disabled>
+            Next
+            <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="lesson-content-wrapper">
+    <div class="lesson-body" id="lesson-body">
+      <!-- Lesson content injected here -->
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <footer class="lesson-footer">
+    <div class="container">
+      <div class="lesson-footer__scroll-hint" id="scroll-hint">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        Scroll to the bottom to unlock
+      </div>
+      <button class="btn--complete" id="btn-mark-complete" disabled>
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="btn-complete-text">Mark as Complete</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-message">Saved!</span>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="course-content.js"></script>
+  <script>
+    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Guard: redirect if not logged in ---
+      if (!Auth.isLoggedIn()) {
+        window.location.href = 'login';
+        return;
+      }
+
+      // --- Get params from URL ---
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get('course');
+      const lessonIndex = parseInt(params.get('lesson'), 10);
+
+      if (!courseId || isNaN(lessonIndex)) {
+        window.location.href = '/#curriculum';
+        return;
+      }
+
+      // --- Find course catalog data ---
+      const catalogCourse = Auth.COURSES.find(c => c.id === courseId);
+      if (!catalogCourse) {
+        window.location.href = '/#curriculum';
+        return;
+      }
+
+      // --- Check enrollment ---
+      if (!Auth.isEnrolled(courseId)) {
+        window.location.href = `course?id=${courseId}`;
+        return;
+      }
+
+      const lessons = catalogCourse.lessons || [];
+      if (lessonIndex < 0 || lessonIndex >= lessons.length) {
+        window.location.href = `course?id=${courseId}`;
+        return;
+      }
+
+      const lesson = lessons[lessonIndex];
+
+      // --- Set up back link ---
+      document.getElementById('back-to-course').href = `course?id=${courseId}`;
+
+      // --- Page title ---
+      document.title = `${lesson.title} — DecodeLabs`;
+
+      // --- Header info ---
+      document.getElementById('lesson-num').textContent =
+        `Lesson ${String(lessonIndex + 1).padStart(2, '0')} of ${catalogCourse.totalLessons}`;
+      document.getElementById('lesson-title').textContent = lesson.title;
+
+      const typeBadge = document.getElementById('type-badge');
+      if (lesson.type === 'video') {
+        typeBadge.className = 'lesson-nav__type-badge lesson-nav__type-badge--video';
+        typeBadge.textContent = '🎬 Video';
+      } else {
+        typeBadge.className = 'lesson-nav__type-badge lesson-nav__type-badge--article';
+        typeBadge.textContent = '📖 Article';
+      }
+
+      // --- Prev / Next buttons ---
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+
+      if (lessonIndex > 0) {
+        btnPrev.disabled = false;
+        btnPrev.addEventListener('click', () => {
+          window.location.href = `lesson?course=${courseId}&lesson=${lessonIndex - 1}`;
+        });
+      }
+
+      if (lessonIndex < lessons.length - 1) {
+        btnNext.disabled = false;
+        btnNext.addEventListener('click', () => {
+          window.location.href = `lesson?course=${courseId}&lesson=${lessonIndex + 1}`;
+        });
+      }
+
+      // --- Build content ---
+      const lessonBody = document.getElementById('lesson-body');
+      const courseContent = (typeof LESSON_CONTENT !== 'undefined') ? LESSON_CONTENT[courseId] : null;
+      const contentHTML = (courseContent && courseContent[lessonIndex])
+        ? courseContent[lessonIndex]
+        : `<h2>${lesson.title}</h2><p>Lesson content is loading...</p>`;
+
+      let html = '';
+
+      if (lesson.type === 'video' && lesson.videoId) {
+        html += `
+          <div class="lesson-video-wrapper">
+            <iframe
+              id="yt-iframe"
+              src="https://www.youtube.com/embed/${lesson.videoId}?enablejsapi=1&rel=0&modestbranding=1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="lesson-video-notice" id="video-notice">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="video-notice-text">Watch the full video to unlock completion</span>
+          </div>
+        `;
+      }
+
+      html += contentHTML;
+      lessonBody.innerHTML = html;
+
+
+      // ============================================================
+      // COMPLETION LOGIC
+      // ============================================================
+      const progressBar = document.getElementById('lesson-progress-bar');
+      const scrollHint = document.getElementById('scroll-hint');
+      const btnComplete = document.getElementById('btn-mark-complete');
+      const btnCompleteText = document.getElementById('btn-complete-text');
+
+      let completionUnlocked = false;
+      let videoCompleted = false;
+
+      function getEnrollment() {
+        const enrollments = Auth.getEnrolledCourses();
+        return enrollments.find(c => c.id === courseId);
+      }
+
+      const enrollment = getEnrollment();
+      const isAlreadyComplete = enrollment && enrollment.lessonsCompleted && enrollment.lessonsCompleted.includes(lessonIndex);
+
+      if (isAlreadyComplete) {
+        completionUnlocked = true;
+        btnComplete.disabled = false;
+        btnComplete.classList.add('is-done');
+        btnCompleteText.textContent = '✓ Completed';
+        scrollHint.classList.add('is-hidden');
+        progressBar.style.width = '100%';
+        if (lesson.type === 'video') {
+          const notice = document.getElementById('video-notice');
+          if (notice) {
+            notice.classList.add('is-complete');
+            const noticeText = document.getElementById('video-notice-text');
+            if (noticeText) noticeText.textContent = '✓ Video completed';
+          }
+        }
+      } else {
+        btnComplete.disabled = true;
+        btnComplete.classList.remove('is-done');
+        btnCompleteText.textContent = 'Mark as Complete';
+
+        if (lesson.type === 'video') {
+          scrollHint.innerHTML = `
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="10 8 16 12 10 16"/></svg>
+            Watch the video to unlock
+          `;
+          scrollHint.classList.remove('is-hidden');
+          initYouTubeTracking();
+        } else {
+          scrollHint.innerHTML = `
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            Scroll to the bottom to unlock
+          `;
+          scrollHint.classList.remove('is-hidden');
+        }
+      }
+
+
+      // ============================================================
+      // SCROLL-BASED COMPLETION (for articles)
+      // ============================================================
+      window.addEventListener('scroll', () => {
+        if (lesson.type === 'video') return;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+        if (scrollHeight <= 0) {
+          unlockCompletion();
+          progressBar.style.width = '100%';
+          return;
+        }
+
+        const progress = Math.min(scrollTop / scrollHeight, 1);
+        progressBar.style.width = `${Math.round(progress * 100)}%`;
+
+        if (progress >= 0.9 && !completionUnlocked) {
+          unlockCompletion();
+        }
+      });
+
+      // Trigger once on load in case content fits without scrolling
+      setTimeout(() => {
+        if (lesson.type !== 'video') {
+          const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+          if (scrollHeight <= 10) {
+            unlockCompletion();
+            progressBar.style.width = '100%';
+          }
+        }
+      }, 300);
+
+
+      // ============================================================
+      // YOUTUBE VIDEO TRACKING
+      // ============================================================
+      function initYouTubeTracking() {
+        const iframe = document.getElementById('yt-iframe');
+        if (!iframe) return;
+
+        function onYTMessage(event) {
+          try {
+            if (typeof event.data === 'string') {
+              const data = JSON.parse(event.data);
+              if (data.event === 'onStateChange' && data.info === 0) {
+                videoCompleted = true;
+                onVideoComplete();
+              }
+            }
+          } catch(e) {
+            // Not a YouTube message
+          }
+        }
+
+        window.addEventListener('message', onYTMessage);
+
+        // Fallback: enable after 30 seconds
+        const fallbackTimer = setTimeout(() => {
+          if (!completionUnlocked) {
+            onVideoComplete();
+          }
+        }, 30000);
+
+        iframe.addEventListener('load', () => {
+          iframe.contentWindow.postMessage(JSON.stringify({
+            event: 'listening',
+            id: 1,
+          }), '*');
+
+          iframe.contentWindow.postMessage(JSON.stringify({
+            event: 'command',
+            func: 'addEventListener',
+            args: ['onStateChange'],
+          }), '*');
+        });
+      }
+
+      function onVideoComplete() {
+        const notice = document.getElementById('video-notice');
+        if (notice) {
+          notice.classList.add('is-complete');
+          const noticeText = document.getElementById('video-notice-text');
+          if (noticeText) noticeText.textContent = '✓ Video watched — you can mark this lesson complete';
+        }
+        unlockCompletion();
+        progressBar.style.width = '100%';
+      }
+
+
+      // ============================================================
+      // UNLOCK & MARK COMPLETE
+      // ============================================================
+      function unlockCompletion() {
+        if (isAlreadyComplete) return;
+
+        completionUnlocked = true;
+        btnComplete.disabled = false;
+        scrollHint.classList.add('is-hidden');
+
+        btnComplete.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          btnComplete.style.transform = '';
+        }, 200);
+      }
+
+      btnComplete.addEventListener('click', () => {
+        if (btnComplete.classList.contains('is-done')) return;
+
+        Auth.toggleLesson(courseId, lessonIndex);
+
+        btnComplete.classList.add('is-done');
+        btnCompleteText.textContent = '✓ Completed';
+
+        showToast(`Lesson ${lessonIndex + 1} completed! 🎉`);
+
+        // Check for course completion
+        const updatedEnrollment = getEnrollment();
+        if (updatedEnrollment.lessonsCompleted && updatedEnrollment.lessonsCompleted.length === catalogCourse.totalLessons) {
+          setTimeout(() => {
+            showToast('🎓 Course Complete! Head back to download your certificate.');
+          }, 1500);
+        }
+      });
+
+
+      // --- Toast ---
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+        toast.className = 'toast toast--success is-visible';
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2500);
+      }
+    });
+  </script>
+</body>
+</html>
